@@ -1,49 +1,35 @@
-# Starlight Starter Kit: Basics
+# Anwar — Resume SPA
 
-[![Built with Starlight](https://astro.badg.es/v2/built-with-starlight/tiny.svg)](https://starlight.astro.build)
+A single-page resume and portfolio app for M. Shokhibul Anwar, built with Vue 3, TypeScript, and Vite. Content is ported from the `main` branch of this repository.
 
-```
-npm create astro@latest -- --template starlight
-```
+## Routes
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Hash-based routing, so it works as a static SPA:
 
-## 🚀 Project Structure
+- `#/` — home: about, skills, experience, education, projects, contact
+- `#/projects/rag-chatbot` — RAG Legal Chatbot project details
+- `#/projects/get-a-job` — Get a Job project details
 
-Inside of your Astro + Starlight project, you'll see the following folders and files:
+## Development
 
-```
-.
-├── public/
-├── src/
-│   ├── assets/
-│   ├── content/
-│   │   └── docs/
-│   └── content.config.ts
-├── astro.config.mjs
-├── package.json
-└── tsconfig.json
+```sh
+npm install
+npm run dev
 ```
 
-Starlight looks for `.md` or `.mdx` files in the `src/content/docs/` directory. Each file is exposed as a route based on its file name.
+## Build
 
-Images can be added to `src/assets/` and embedded in Markdown with a relative link.
+```sh
+npm run build
+npm run preview
+```
 
-Static assets, like favicons, can be placed in the `public/` directory.
+`npm run build` runs `vue-tsc` type-checking and the Vite production build.
 
-## 🧞 Commands
+## Structure
 
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Check out [Starlight’s docs](https://starlight.astro.build/), read [the Astro documentation](https://docs.astro.build), or jump into the [Astro Discord server](https://astro.build/chat).
+- `src/data/resume.ts` — resume content and project data
+- `src/App.vue` — layout, navigation, and hash routing
+- `src/views/HomeView.vue` — resume sections
+- `src/views/ProjectView.vue` — project detail page
+- `src/assets/main.css` — global styles (light/dark aware)
