@@ -141,13 +141,7 @@ export const organizations: OrganizationItem[] = [
 export const contacts: Contact[] = [
   {
     label: 'Email',
-    value: 'amshokhibul@gmail.com',
-    href: 'mailto:amshokhibul@gmail.com',
-  },
-  {
-    label: 'Phone',
-    value: '(+62) 895182 74971',
-    href: 'tel:+6289518274971',
+    value: 'am•••••••••@gmail.com',
   },
   {
     label: 'LinkedIn',
