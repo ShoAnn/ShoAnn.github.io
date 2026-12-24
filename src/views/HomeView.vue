@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { onUnmounted, ref } from 'vue'
 import {
   contacts,
   experience,
@@ -13,6 +14,27 @@ import {
 
 const age = getYearsSince(profile.birthDate)
 const isFreshGrad = getYearsSince(profile.graduatedDate) < 1
+
+const copiedLabel = ref<string | null>(null)
+const copiedKey = ref(0)
+let copiedTimer: ReturnType<typeof setTimeout> | undefined
+
+async function copyContact(label: string, value?: string) {
+  if (!value) return
+  try {
+    await navigator.clipboard.writeText(value)
+  } catch {
+    return
+  }
+  copiedLabel.value = label
+  copiedKey.value += 1
+  clearTimeout(copiedTimer)
+  copiedTimer = setTimeout(() => {
+    copiedLabel.value = null
+  }, 2000)
+}
+
+onUnmounted(() => clearTimeout(copiedTimer))
 </script>
 
 <template>
@@ -95,7 +117,27 @@ const isFreshGrad = getYearsSince(profile.graduatedDate) < 1
       <div class="card contact-list">
         <div v-for="contact in contacts" :key="contact.label" class="contact-row">
           <span class="muted">{{ contact.label }}</span>
-          <a v-if="contact.href" :href="contact.href" target="_blank" rel="noreferrer">{{ contact.value }}</a>
+          <span v-if="contact.copyValue" class="copy-wrap">
+            <Transition name="copied" mode="out-in">
+              <span
+                v-if="copiedLabel === contact.label"
+                :key="copiedKey"
+                class="copied-indicator"
+                aria-live="polite"
+                >Copied</span
+              >
+            </Transition>
+            <button
+              type="button"
+              class="copy-button"
+              :aria-label="`Copy ${contact.label}`"
+              title="Click to copy"
+              @click="copyContact(contact.label, contact.copyValue)"
+            >
+              {{ contact.value }}
+            </button>
+          </span>
+          <a v-else-if="contact.href" :href="contact.href" target="_blank" rel="noreferrer">{{ contact.value }}</a>
           <span v-else>{{ contact.value }}</span>
         </div>
       </div>

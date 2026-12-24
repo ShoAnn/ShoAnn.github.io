@@ -53,6 +53,7 @@ export interface Contact {
   label: string
   value: string
   href?: string
+  copyValue?: string
 }
 
 export const profile = {
@@ -142,6 +143,7 @@ export const contacts: Contact[] = [
   {
     label: 'Email',
     value: 'am•••••••••@gmail.com',
+    copyValue: 'amshokhibul@gmail.com',
   },
   {
     label: 'LinkedIn',
